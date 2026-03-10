@@ -1,0 +1,255 @@
+rem 0;
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: color 0.15s;
+      opacity: 0.9;
+    }
+
+    .sidenav li a:hover,
+    .sidenav li a.active {
+      color: #fff;
+      opacity: 1;
+    }
+
+    /* ── RIGHT CONTENT ── */
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* Section labels: "Albums", "Singles" */
+    .section-label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--section);
+      letter-spacing: 0.01em;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-block {
+      margin-bottom: 3.5rem;
+    }
+
+    /* ── ALBUMS GRID ── */
+    .albums-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .album-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      width: 220px;
+    }
+
+    .album-cover-wrap {
+      width: 220px;
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .album-cover-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      /* slight desaturate like the screenshot's b&w photo */
+      filter: grayscale(10%) brightness(0.92);
+      transition: filter 0.3s, transform 0.35s;
+    }
+
+    .album-cover-placeholder {
+      width: 100%; height: 100%;
+      background: #3a0a0a;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .album-cover-placeholder svg { opacity: 0.15; width: 60px; }
+
+    .album-card:hover img,
+    .album-card:hover .album-cover-placeholder { filter: brightness(1.05); }
+
+    .album-card-meta {
+      margin-top: 0.55rem;
+    }
+
+    .album-card-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #e8ddd0;
+    }
+
+    .album-card-details {
+      font-size: 0.75rem;
+      color: rgba(212,184,184,0.65);
+      margin-top: 0.2rem;
+    }
+
+    /* ── SINGLES LIST ── */
+    .singles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .single-row {
+      display: grid;
+      grid-template-columns: 28px 1fr auto auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .single-row:first-child { border-top: 1px solid var(--border); }
+
+    .single-row:hover .single-title { color: #fff; }
+
+    .single-play {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(212,184,184,0.4);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.2s;
+    }
+
+    .single-row:hover .single-play { border-color: var(--accent); }
+
+    .single-play svg {
+      width: 8px;
+      fill: rgba(212,184,184,0.6);
+      margin-left: 1px;
+      transition: fill 0.2s;
+    }
+
+    .single-row:hover .single-play svg { fill: var(--accent); }
+
+    .single-title {
+      font-size: 0.9rem;
+      color: var(--text);
+      transition: color 0.15s;
+    }
+
+    .single-year {
+      font-size: 0.75rem;
+      color: rgba(212,184,184,0.5);
+    }
+
+    .single-dur {
+      font-size: 0.75rem;
+      color: rgba(212,184,184,0.5);
+      min-width: 34px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Top bar with profile icon -->
+<div class="topbar">
+  <div class="profile-icon">
+    <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+  </div>
+  <div class="topbar-chevron">
+    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <!-- Artist name — full width above columns -->
+  <h1 class="artist-name">Freddie Freeloader</h1>
+
+  <div class="two-col">
+
+    <!-- LEFT: bare nav links -->
+    <ul class="sidenav">
+      <li><a href="index.html" class="active">Your Home</a></li>
+      <li><a href="#">Its Poetry</a></li>
+      <li><a href="#">Its Visuals</a></li>
+      <li><a href="#">Contact's Book</a></li>
+      <li><a href="#">Its Photography</a></li>
+      <li><a href="album.html">album 1</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Events</a></li>
+      <li><a href="#">Portfolio</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Notifications</a></li>
+    </ul>
+
+    <!-- RIGHT: Albums + Singles -->
+    <div class="content">
+
+      <!-- ALBUMS -->
+      <div class="section-block">
+        <div class="section-label">Albums</div>
+        <div class="albums-grid">
+
+          <a href="album.html" class="album-card">
+            <div class="album-cover-wrap">
+              <!-- Replace with your real image: <img src="covers/album1.jpg" alt="Album 1"> -->
+              <div class="album-cover-placeholder">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="50" cy="50" r="42" stroke="white" stroke-width="1.5"/>
+                  <circle cx="50" cy="50" r="7" fill="white"/>
+                  <line x1="50" y1="8" x2="50" y2="92" stroke="white" stroke-width="1"/>
+                  <line x1="8" y1="50" x2="92" y2="50" stroke="white" stroke-width="1"/>
+                </svg>
+              </div>
+            </div>
+            <div class="album-card-meta">
+              <div class="album-card-title">Album Title Here</div>
+              <div class="album-card-details">2024 · 10 tracks · 42:17</div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- SINGLES -->
+      <div class="section-block">
+        <div class="section-label">Singles</div>
+        <div class="singles-list">
+
+          <a href="#" class="single-row">
+            <div class="single-play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+            <div class="single-title">Single Title One</div>
+            <div class="single-year">2024</div>
+            <div class="single-dur">3:42</div>
+          </a>
+
+          <a href="#" class="single-row">
+            <div class="single-play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+            <div class="single-title">Single Title Two</div>
+            <div class="single-year">2023</div>
+            <div class="single-dur">4:10</div>
+          </a>
+
+          <a href="#" class="single-row">
+            <div class="single-play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+            <div class="single-title">Single Title Three</div>
+            <div class="single-year">2023</div>
+            <div class="single-dur">2:58</div>
+          </a>
+
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /two-col -->
+</div><!-- /page-wrap -->
+
+</body>
+</html>
